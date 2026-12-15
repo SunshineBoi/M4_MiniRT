@@ -136,6 +136,14 @@ typedef struct s_app
 	t_scene		scene;
 }	t_app;
 
+typedef enum e_surface
+{
+    SURFACE_DEFAULT,
+    SURFACE_CYLINDER_SIDE,
+    SURFACE_CYLINDER_TOP,
+    SURFACE_CYLINDER_BOTTOM
+}   t_surface;
+
 /*
 ** ---------------------------------------------------------------------
 ** minirt.c
@@ -205,11 +213,20 @@ int			hit_plane(t_ray ray, t_object *obj, double *t_hit);
 
 /*
 ** ---------------------------------------------------------------------
+** objects/cylinder.c
+** ---------------------------------------------------------------------
+*/
+int hit_cylinder(t_ray ray, t_object *obj, double *t_hit, t_surface *surface);
+t_vec hit_cylinder_normal(t_object *obj, t_vec hit_vec, t_surface surface);
+
+
+/*
+** ---------------------------------------------------------------------
 ** render/hit.c
 ** ---------------------------------------------------------------------
 */
-int			hit_object(t_ray ray, t_object *obj, double *t_hit);
-t_vec		normal_at_hit_obj(t_object *obj, t_vec hit_vec);
+int			hit_object(t_ray ray, t_object *obj, double *t_hit, t_surface *surface);
+t_vec		normal_at_hit_obj(t_object *obj, t_vec hit_vec, t_surface surface);
 int			find_nearest_hit(t_ray ray, t_scene *scene, t_hit *hit);
 
 /*
