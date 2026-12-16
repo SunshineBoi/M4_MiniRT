@@ -7,11 +7,7 @@ int	hit_object(t_ray ray, t_object *obj, double *t_hit, t_surface *surface)
 	else if (obj->type == PLANE)
 		return (hit_plane(ray, obj, t_hit));
 	else if (obj->type == CYLINDER)
-	{
-		// todo for cylinder
 		return (hit_cylinder(ray, obj, t_hit, surface));
-	}
-		return (0);
 	return (0);
 }
 
@@ -22,10 +18,7 @@ t_vec	normal_at_hit_obj(t_object *obj, t_vec hit_vec, t_surface surface)
 	else if (obj->type == PLANE)
 		return (obj->axis);
 	else if (obj->type == CYLINDER)
-	{
-		// todo for cylinder
 		return (hit_cylinder_normal(obj, hit_vec, surface));
-	}
 	return (v(0, 0, 0));
 }
 

@@ -1,32 +1,49 @@
 #include "mrt.h"
 
-t_color shade(t_scene *scene, t_hit hit)
+static double	get_diffuse(t_scene *scene, t_hit hit)
 {
 	t_vec	light_vec;
 	double	diffuse;
-	t_color amb;
-	t_color light;
-	t_color	res;
 
-	diffuse = 0.0;
-	// 1. light vector from hit point to light source
-	if (vec_normalize(vec_sub(scene->light.pos, hit.hit_vec), &light_vec))
-		// how much hit point facing light source
-		// diffuse can be negative, i.e. facing away from light source
-		// floor at 0 so it doesnt affect ambient light.
-		diffuse = fmax(0.0, vec_dot(light_vec, hit.normal_at_hit));
-	// 2. ambient contribution
-	amb.r = scene->amb.ratio * scene->amb.color.r;
-	amb.g = scene->amb.ratio * scene->amb.color.g;
-	amb.b = scene->amb.ratio * scene->amb.color.b;
-	// 3. light source contribution
-	// ! light color is unused for mandatory, keep first.
+	if (!vec_normalize(vec_sub(scene->light.pos, hit.hit_vec), &light_vec))
+		return (0.0);
+	diffuse = fmax(0.0, vec_dot(light_vec, hit.normal_at_hit));
+	if (diffuse > 0.0
+		&& is_in_shadow(scene, hit.hit_vec, hit.normal_at_hit))
+		return (0.0);
+	return (diffuse);
+}
+
+static t_color	get_ambient(t_scene *scene)
+{
+	t_color	ambient;
+
+	ambient.r = scene->amb.ratio * scene->amb.color.r;
+	ambient.g = scene->amb.ratio * scene->amb.color.g;
+	ambient.b = scene->amb.ratio * scene->amb.color.b;
+	return (ambient);
+}
+
+static t_color	get_direct_light(t_scene *scene, double diffuse)
+{
+	t_color	light;
+
 	light.r = scene->light.ratio * scene->light.color.r * diffuse;
 	light.g = scene->light.ratio * scene->light.color.g * diffuse;
 	light.b = scene->light.ratio * scene->light.color.b * diffuse;
-	// 4. total light * surface color
-	res.r = (amb.r + light.r) * hit.color.r;
-	res.g = (amb.g + light.g) * hit.color.g;
-	res.b = (amb.b + light.b) * hit.color.b;
-	return (res);
+	return (light);
+}
+
+t_color	shade(t_scene *scene, t_hit hit)
+{
+	t_color	ambient;
+	t_color	light;
+	t_color	result;
+
+	ambient = get_ambient(scene);
+	light = get_direct_light(scene, get_diffuse(scene, hit));
+	result.r = (ambient.r + light.r) * hit.color.r;
+	result.g = (ambient.g + light.g) * hit.color.g;
+	result.b = (ambient.b + light.b) * hit.color.b;
+	return (result);
 }

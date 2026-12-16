@@ -235,6 +235,7 @@ int			find_nearest_hit(t_ray ray, t_scene *scene, t_hit *hit);
 ** ---------------------------------------------------------------------
 */
 t_color		shade(t_scene *scene, t_hit hit);
+int			is_in_shadow(t_scene *scene, t_vec hit_point, t_vec normal);
 
 /*
 ** ---------------------------------------------------------------------
