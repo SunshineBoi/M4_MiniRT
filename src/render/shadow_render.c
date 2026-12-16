@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   shadow_render.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jatansil <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 19:41:35 by jatansil          #+#    #+#             */
+/*   Updated: 2026/12/16 19:41:37 by jatansil         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "mrt.h"
 
 #define SHADOW_BIAS 1e-4
@@ -5,7 +17,7 @@
 static int	has_blocker(t_scene *scene, t_ray ray, double light_dist)
 {
 	t_object	*obj;
-	double	t_hit;
+	double		t_hit;
 	t_surface	surface;
 
 	obj = scene->obj;

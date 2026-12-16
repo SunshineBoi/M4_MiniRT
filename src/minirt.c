@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minirt.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jatansil <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 19:01:00 by jatansil          #+#    #+#             */
+/*   Updated: 2026/12/16 19:02:02 by jatansil         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "mrt.h"
 
 t_app	*init_app(void)
@@ -27,9 +39,10 @@ t_mlx	*setup_mlx(void)
 	if (!mlx_obj->conn_ptr)
 		return (p_err("miniRT: mlx_init failure"), free(mlx_obj), NULL);
 	mlx_obj->win_ptr = mlx_new_window(mlx_obj->conn_ptr,
-		WIN_WIDTH, WIN_HEIGHT, "MiniRT");
+			WIN_WIDTH, WIN_HEIGHT, "MiniRT");
 	if (!mlx_obj->win_ptr)
-		return (p_err("miniRT: mlx_new_window failure"), freemlx(mlx_obj), NULL);
+		return (p_err("miniRT: mlx_new_window failure"),
+			freemlx(mlx_obj), NULL);
 	mlx_obj->is_clickhold = 0;
 	mlx_obj->mouse_x = 0;
 	mlx_obj->mouse_y = 0;

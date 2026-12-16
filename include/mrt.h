@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   mrt.h                                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jatansil <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 19:17:38 by jatansil          #+#    #+#             */
+/*   Updated: 2026/12/16 20:35:28 by jatansil         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef MRT_H
 # define MRT_H
 
@@ -111,9 +123,9 @@ typedef struct s_object
 {
 	t_type			type;
 	t_vec			center;
-	t_vec			axis;  // for plane and cylinder
-	double			radius;  // for sphere and cylinder
-	double			height;  // for cylinder
+	t_vec			axis; // for plane and cylinder
+	double			radius; // for sphere and cylinder
+	double			height; // for cylinder
 	t_color			color;
 	struct s_object	*next;
 }	t_object;
@@ -138,11 +150,17 @@ typedef struct s_app
 
 typedef enum e_surface
 {
-    SURFACE_DEFAULT,
-    SURFACE_CYLINDER_SIDE,
-    SURFACE_CYLINDER_TOP,
-    SURFACE_CYLINDER_BOTTOM
-}   t_surface;
+	SURFACE_DEFAULT,
+	SURFACE_CYLINDER_SIDE,
+	SURFACE_CYLINDER_TOP,
+	SURFACE_CYLINDER_BOTTOM
+}	t_surface;
+
+typedef struct s_cylinder_hit
+{
+	double		dist;
+	t_surface	surface;
+}	t_cylinder_hit;
 
 /*
 ** ---------------------------------------------------------------------
@@ -216,16 +234,21 @@ int			hit_plane(t_ray ray, t_object *obj, double *t_hit);
 ** objects/cylinder.c
 ** ---------------------------------------------------------------------
 */
-int hit_cylinder(t_ray ray, t_object *obj, double *t_hit, t_surface *surface);
-t_vec hit_cylinder_normal(t_object *obj, t_vec hit_vec, t_surface surface);
-
+int			hit_cylinder_side(t_ray ray, t_object *obj, t_cylinder_hit *best);
+int			hit_cylinder_cap(t_ray ray, t_object *obj, int direction,
+				t_cylinder_hit *best);
+int			hit_cylinder(t_ray ray, t_object *obj, double *t_hit,
+				t_surface *surface);
+t_vec		hit_cylinder_normal(t_object *obj, t_vec hit_vec,
+				t_surface surface);
 
 /*
 ** ---------------------------------------------------------------------
 ** render/hit.c
 ** ---------------------------------------------------------------------
 */
-int			hit_object(t_ray ray, t_object *obj, double *t_hit, t_surface *surface);
+int			hit_object(t_ray ray, t_object *obj, double *t_hit,
+				t_surface *surface);
 t_vec		normal_at_hit_obj(t_object *obj, t_vec hit_vec, t_surface surface);
 int			find_nearest_hit(t_ray ray, t_scene *scene, t_hit *hit);
 
