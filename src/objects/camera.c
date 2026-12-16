@@ -1,19 +1,5 @@
 #include "mrt.h"
 
-// t_camera	make_cam(t_vec fwd, double fov)
-// {
-// 	t_camera	cam;
-
-// 	cam.pos = v(-50, 0, 20);
-// 	cam.fwd = fwd;
-// 	cam.right = v(999, 999, 999);
-// 	cam.top = v(999, 999, 999);
-// 	cam.fov_deg = fov;
-// 	cam.scale = 999;
-// 	cam.aspect = 999;
-// 	return (cam);
-// }
-
 static int	set_cam_right(t_camera *cam)
 {
 	t_vec	top_glob;
