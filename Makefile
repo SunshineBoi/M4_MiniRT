@@ -65,9 +65,7 @@ NAME = miniRT
 MLXFLAGS = -L${MLX_DIR} -lmlx -L/usr/lib/X11 -lXext -lX11 -lm
 INCLUDES = -I${MINIRT_HEADER_DIR} -I${MLX_DIR}
 
-# OBJS = $(SRCS:.c=.o)
-
-$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(MINIRT_HEADER_DIR)/mrt.h
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(MINIRT_HEADER_DIR)/mrt.h | $(MLX_DIR)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
