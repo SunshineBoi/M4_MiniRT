@@ -14,6 +14,7 @@
 
 int	hit_object(t_ray ray, t_object *obj, double *t_hit, t_surface *surface)
 {
+	*surface = SURFACE_DEFAULT;
 	if (obj->type == SPHERE)
 		return (hit_sphere(ray, obj, t_hit));
 	else if (obj->type == PLANE)

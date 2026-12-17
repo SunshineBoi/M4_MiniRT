@@ -24,8 +24,38 @@ MINIRT_HEADER_DIR = include
 MLX_DIR = minilibx-linux
 
 # Source Files
-# ! to replace with individual source files
-SRC_FILES := $(shell find $(SRC_DIR) -type f -name '*.c')
+SRC_NAMES = main.c \
+	minirt.c \
+	objects/camera.c \
+	objects/cylinder.c \
+	objects/light.c \
+	objects/object.c \
+	objects/plane.c \
+	objects/sphere.c \
+	parse/parse.c \
+	parse/parse_color.c \
+	parse/parse_elem.c \
+	parse/parse_num.c \
+	parse/parse_obj.c \
+	parse/parse_vec.c \
+	parse/read_file.c \
+	render/color.c \
+	render/hit.c \
+	render/image.c \
+	render/render.c \
+	render/shadow_render.c \
+	utils/cylinder_cap_util.c \
+	utils/cylinder_side_util.c \
+	utils/events.c \
+	utils/free.c \
+	utils/mem.c \
+	utils/print.c \
+	utils/split.c \
+	utils/str.c \
+	utils/type.c \
+	utils/vec_ops1.c \
+	utils/vec_ops2.c
+SRC_FILES := $(addprefix $(SRC_DIR)/, $(SRC_NAMES))
 OBJ_FILES := $(patsubst $(SRC_DIR)/%.c, $(BUILD_DIR)/%.o, $(SRC_FILES))
 
 # Executable
@@ -35,9 +65,7 @@ NAME = miniRT
 MLXFLAGS = -L${MLX_DIR} -lmlx -L/usr/lib/X11 -lXext -lX11 -lm
 INCLUDES = -I${MINIRT_HEADER_DIR} -I${MLX_DIR}
 
-# OBJS = $(SRCS:.c=.o)
-
-$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(MINIRT_HEADER_DIR)/mrt.h
+$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(MINIRT_HEADER_DIR)/mrt.h | $(MLX_DIR)
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
