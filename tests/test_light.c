@@ -21,9 +21,12 @@ static void	check_color(const char *label, t_color got, t_color want,
 ** The test scene: white ambient 0.2, a white light of brightness 0.6
 ** at 0,40,0, and a red hit at 0,0,30 with the normal 0,0,-1.
 ** This is the front of the M5 sphere. Each case changes only what it tests.
+** The object list is empty, so no object can block the light.
+** shade reads the list for the shadow check, so obj must be NULL here.
 */
 static void	test_scene(t_app *app, t_hit *hit)
 {
+	app->scene.obj = NULL;
 	app->scene.amb.ratio = 0.2;
 	app->scene.amb.color = (t_color){1, 1, 1};
 	app->scene.light.pos = v(0, 40, 0);
